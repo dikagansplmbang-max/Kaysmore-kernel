@@ -12,7 +12,7 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y git make python3 bc bison flex libssl-dev libelf-dev
-        git clone --depth=1 https://github.com/ZyCromerZ/Clang clang
+        git clone --depth=1 https://github.com/kdrag0n/proton-clang clang
         git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 gcc
         git clone --depth=1 https://github.com/osm0sis/AnyKernel3 -b master AnyKernel3
     - name: Build

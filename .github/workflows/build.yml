@@ -37,7 +37,7 @@ jobs:
           submodules: recursive
           lfs: true
 
-           - name: Setup BakaSU (ex-ReSukiSU)
+           - name: Setup BakaSU
         shell: bash
         run: |
           set -e

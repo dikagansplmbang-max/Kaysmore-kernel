@@ -1,20 +1,24 @@
 name: Build Kaysmore Kernel
+
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v4
-    - name: Setup
+    - name: Install deps
       run: |
         sudo apt-get update
-        sudo apt-get install -y git make python3 bc bison flex libssl-dev libelf-dev
-        git clone --depth=1 https://github.com/kdrag0n/proton-clang clang
-        git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 gcc
-        git clone --depth=1 https://github.com/osm0sis/AnyKernel3 -b master AnyKernel3
+        sudo apt-get install -y git bc bison flex libssl-dev libelf-dev build-essential python3 libncurses-dev libncurses5-dev
+    - name: Clone toolchains
+      run: |
+        git clone --depth=1 https://github.com/kdrag0n/proton-clang.git clang
+        git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git gcc
+        git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git AnyKernel3
     - name: Build
       run: |
         export ARCH=arm64
@@ -23,15 +27,16 @@ jobs:
         export KBUILD_BUILD_HOST=Kaysmore
         export PATH=$PWD/clang/bin:$PATH
         make O=out vayu_defconfig
-  scripts/config --file out/.config --disable LTO_CLANG --disable LTO_CLANG_THIN --disable LTO_CLANG_FULL --disable LTO --enable LTO_NONE
-  make O=out olddefconfig
+        scripts/config --file out/.config --disable LTO_CLANG --disable LTO_CLANG_THIN --disable LTO_CLANG_FULL --disable LTO --enable LTO_NONE
+        make O=out olddefconfig
         make -j$(nproc --all) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=$PWD/gcc/bin/aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- 2>&1 | tee build.log
-    - name: Pack AnyKernel3
+    - name: Package
       run: |
         cp out/arch/arm64/boot/Image.gz-dtb AnyKernel3/
         cd AnyKernel3
-        zip -r9 ../Kaysmore-Kernel-vayu.zip * -x .git* README.md
-    - uses: actions/upload-artifact@v4
+        zip -r ../Kaysmore-Kernel.zip *
+    - name: Upload
+      uses: actions/upload-artifact@v4
       with:
         name: Kaysmore-Kernel
-        path: Kaysmore-Kernel-vayu.zip
+        path: Kaysmore-Kernel.zip

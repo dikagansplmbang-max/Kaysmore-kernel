@@ -32,7 +32,8 @@ jobs:
         make -j$(nproc --all) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=$PWD/gcc/bin/aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- 2>&1 | tee build.log
     - name: Package
       run: |
-        cp out/arch/arm64/boot/Image.gz-dtb AnyKernel3/
+        ls out/arch/arm64/boot/
+        cp out/arch/arm64/boot/Image.gz-dtb AnyKernel3/ 2>/dev/null || cp out/arch/arm64/boot/Image.gz AnyKernel3/Image.gz-dtb
         cd AnyKernel3
         zip -r ../Kaysmore-Kernel.zip *
     - name: Upload

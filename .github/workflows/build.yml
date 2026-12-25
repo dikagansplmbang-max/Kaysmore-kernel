@@ -23,6 +23,8 @@ jobs:
         export KBUILD_BUILD_HOST=Kaysmore
         export PATH=$PWD/clang/bin:$PATH
         make O=out vayu_defconfig
+  scripts/config --file out/.config --disable LTO_CLANG --disable LTO_CLANG_THIN --disable LTO_CLANG_FULL --disable LTO --enable LTO_NONE
+  make O=out olddefconfig
         make -j$(nproc --all) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=$PWD/gcc/bin/aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi- 2>&1 | tee build.log
     - name: Pack AnyKernel3
       run: |

@@ -2,8 +2,8 @@
 VERSION = 4
 PATCHLEVEL = 14
 SUBLEVEL = 356
-EXTRAVERSION = 
-NAME = Petit Gorille
+EXTRAVERSION = -Kaysmore-Kernel-by-dikaAckerman
+NAME = Kaysmore-kernel
 
 # *DOCUMENTATION*
 # To see a list of typical targets execute "make help"

@@ -44,7 +44,8 @@ jobs:
           rm -rf KernelSU drivers/kernelsu
           curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s main
           sed -i 's/CONFIG_LOCALVERSION=".*"/CONFIG_LOCALVERSION="-Kaysmore"/' arch/arm64/configs/vayu_defconfig
-          grep "LOCALVERSION" arch/arm64/configs/vayu_defconfig || true - name: Verify source and selected defconfig
+          grep "LOCALVERSION" arch/arm64/configs/vayu_defconfig || true
+      - name: Verify source and selected defconfig
         shell: bash
         run: |
           set -euo pipefail

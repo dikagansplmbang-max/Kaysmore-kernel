@@ -176,7 +176,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-
+          git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git AnyKernel3
+          rm -rf AnyKernel3/.git
+          cp out/arch/arm64/boot/Image AnyKernel3/Image
+          cp out/arch/arm64/boot/dts/qcom/*.dtb AnyKernel3/ 2>/dev/null || true
+          cd AnyKernel3
+          sed -i 's/do.devicecheck=1/do.devicecheck=0/' anykernel.sh
+          sed -i 's/device.name1=.*/device.name1=vayu/' anykernel.sh
+          zip -r9 ../Kaysmore-Vayu-Balance.zip . -x .git\*
+          cd ..
+          cp Kaysmore-Vayu-Balance.zip artifacts/
           [ ! -f build.log ] || cp build.log artifacts/
           [ ! -f out/.config ] || cp out/.config artifacts/kernel.config
           [ ! -f out/include/config/kernel.release ] || cp out/include/config/kernel.release artifacts/kernel-release.txt

@@ -1,0 +1,4 @@
+kernel/techpack/audio/asoc/codecs/cs35l41/cs35l41_dlkm.ko
+kernel/techpack/audio/asoc/codecs/tas2557/tas2557_dlkm.ko
+kernel/techpack/audio/asoc/codecs/tas256x/tas256x_dlkm.ko
+kernel/techpack/audio/asoc/codecs/tfa98xx/tfa98xx_dlkm.ko

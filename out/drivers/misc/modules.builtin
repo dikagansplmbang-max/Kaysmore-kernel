@@ -1,0 +1,10 @@
+kernel/drivers/misc/hdcp_qseecom.ko
+kernel/drivers/misc/msm_hdcp.ko
+kernel/drivers/misc/qseecom.ko
+kernel/drivers/misc/akm09970.ko
+kernel/drivers/misc/drv8846.ko
+kernel/drivers/misc/simtray.ko
+kernel/drivers/misc/okl4-virq.ko
+kernel/drivers/misc/okl4-link-shbuf.ko
+kernel/drivers/misc/e404_attributes.ko
+kernel/drivers/misc/ntsync.ko

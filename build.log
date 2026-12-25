@@ -1,0 +1,210 @@
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig Kconfig
+warning: (MODULES && MODULES_TREE_LOOKUP) selects MODULE_REL_CRCS which has unmet direct dependencies (MODULES && MODVERSIONS)
+warning: (MODULES && MODULES_TREE_LOOKUP) selects MODULE_REL_CRCS which has unmet direct dependencies (MODULES && MODVERSIONS)
+/data/data/com.termux/files/usr/bin/sh: 1: ld.gold: not found
+  CHK     include/config/kernel.release
+  UPD     include/config/kernel.release
+  GEN     ./Makefile
+  WRAP    arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctl.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctls.h
+  WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+  WRAP    arch/arm64/include/generated/uapi/asm/errno.h
+  WRAP    arch/arm64/include/generated/uapi/asm/mman.h
+  WRAP    arch/arm64/include/generated/uapi/asm/resource.h
+  WRAP    arch/arm64/include/generated/uapi/asm/poll.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sembuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/socket.h
+  WRAP    arch/arm64/include/generated/uapi/asm/msgbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termbits.h
+  WRAP    arch/arm64/include/generated/uapi/asm/shmbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sockios.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termios.h
+  WRAP    arch/arm64/include/generated/uapi/asm/swab.h
+  WRAP    arch/arm64/include/generated/uapi/asm/types.h
+  CHK     include/generated/uapi/linux/version.h
+  UPD     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+  UPD     include/generated/utsrelease.h
+  HOSTCC  scripts/basic/bin2c
+  E404	4.19 uname wrapper
+  Using .. as source for kernel
+  WRAP    arch/arm64/include/generated/asm/delay.h
+  WRAP    arch/arm64/include/generated/asm/div64.h
+  WRAP    arch/arm64/include/generated/asm/bugs.h
+  WRAP    arch/arm64/include/generated/asm/clkdev.h
+  WRAP    arch/arm64/include/generated/asm/dma.h
+  WRAP    arch/arm64/include/generated/asm/dma-contiguous.h
+  WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+  WRAP    arch/arm64/include/generated/asm/hw_irq.h
+  WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+  WRAP    arch/arm64/include/generated/asm/kdebug.h
+  WRAP    arch/arm64/include/generated/asm/irq_regs.h
+  WRAP    arch/arm64/include/generated/asm/kmap_types.h
+  WRAP    arch/arm64/include/generated/asm/local.h
+  WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+  WRAP    arch/arm64/include/generated/asm/local64.h
+  WRAP    arch/arm64/include/generated/asm/mm-arch-hooks.h
+  WRAP    arch/arm64/include/generated/asm/msi.h
+  WRAP    arch/arm64/include/generated/asm/preempt.h
+  WRAP    arch/arm64/include/generated/asm/qrwlock.h
+  WRAP    arch/arm64/include/generated/asm/segment.h
+  WRAP    arch/arm64/include/generated/asm/serial.h
+  WRAP    arch/arm64/include/generated/asm/rwsem.h
+  WRAP    arch/arm64/include/generated/asm/qspinlock.h
+  WRAP    arch/arm64/include/generated/asm/set_memory.h
+  WRAP    arch/arm64/include/generated/asm/trace_clock.h
+  WRAP    arch/arm64/include/generated/asm/switch_to.h
+  WRAP    arch/arm64/include/generated/asm/sizes.h
+  WRAP    arch/arm64/include/generated/asm/user.h
+  WRAP    arch/arm64/include/generated/asm/vga.h
+  WRAP    arch/arm64/include/generated/asm/xor.h
+  WRAP    arch/arm64/include/generated/asm/unaligned.h
+  LDS     scripts/module-lto.lds
+  HOSTCC  scripts/dtc/dtc.o
+  CC      scripts/mod/empty.o
+  HOSTCC  scripts/mod/mk_elfconfig
+  CC      scripts/mod/devicetable-offsets.s
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  CHK     scripts/mod/devicetable-offsets.h
+  UPD     scripts/mod/devicetable-offsets.h
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+../scripts/mod/modpost.c:663:7: warning: implicit declaration of function 'ELF64_ST_BIND' [-Wimplicit-function-declaration]
+  663 |                 if (ELF_ST_BIND(sym->st_info) != STB_GLOBAL &&
+      |                     ^
+../scripts/mod/modpost.h:44:21: note: expanded from macro 'ELF_ST_BIND'
+   44 | #define ELF_ST_BIND ELF64_ST_BIND
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:112:26: note: expanded from macro 'ELF64_ST_BIND'
+  112 | #define ELF64_ST_BIND(x) ELF_ST_BIND(x)
+      |                          ^
+../scripts/mod/modpost.h:44:21: note: expanded from macro 'ELF_ST_BIND'
+   44 | #define ELF_ST_BIND ELF64_ST_BIND
+      |                     ^
+../scripts/mod/modpost.c:677:8: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+  677 |                         if (ELF_ST_TYPE(sym->st_info) == STT_SPARC_REGISTER)
+      |                             ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+../scripts/mod/modpost.c:1283:7: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1283 |                 if (ELF_ST_TYPE(sym->st_info) == STT_SECTION)
+      |                     ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+../scripts/mod/modpost.c:1379:10: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1379 |                 return ELF_ST_TYPE(sym->st_info) == STT_FUNC;
+      |                        ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+../scripts/mod/file2alias.c:1303:6: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1303 |         if (ELF_ST_TYPE(sym->st_info) != STT_OBJECT)
+      |             ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+  HOSTCC  scripts/dtc/data.o
+1 warning generated.
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+4 warnings generated.
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTLD  scripts/mod/modpost
+  HOSTCC  scripts/selinux/genheaders/genheaders
+  HOSTCC  scripts/dtc/checks.o
+ld.lld: error: undefined symbol: ELF64_ST_BIND
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+
+ld.lld: error: undefined symbol: ELF64_ST_TYPE
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(check_section_mismatch)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(check_section_mismatch)
+>>> referenced 4 more times
+gcc: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [scripts/Makefile.host:111: scripts/mod/modpost] Error 1
+make[2]: *** [../scripts/Makefile.build:686: scripts/mod] Error 2
+make[2]: *** Waiting for unfinished jobs....
+  HOSTCC  scripts/dtc/util.o
+In file included from ../scripts/selinux/genheaders/genheaders.c:6:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/stdio.h:42:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/sys/types.h:40:
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:50:20: error: expected member name or ';' after declaration specifiers
+   50 |   int64_t __private[4];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:60:20: error: expected member name or ';' after declaration specifiers
+   60 |   int32_t __private[12];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:72:20: error: expected member name or ';' after declaration specifiers
+   72 |   int32_t __private[10];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:85:20: error: expected member name or ';' after declaration specifiers
+   85 |   int32_t __private[14];
+      |   ~~~~~~~          ^
+In file included from ../scripts/selinux/genheaders/genheaders.c:8:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/unistd.h:36:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/sys/select.h:42:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/signal.h:37:
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/signal_types.h:124:8: error: redefinition of 'sigaction'
+  124 | struct sigaction { __SIGACTION_BODY };
+      |        ^
+../include/uapi/asm-generic/signal.h:104:8: note: previous definition is here
+  104 | struct sigaction {
+      |        ^
+  CC      kernel/bounds.s
+5 errors generated.
+make[4]: *** [scripts/Makefile.host:102: scripts/selinux/genheaders/genheaders] Error 1
+make[3]: *** [../scripts/Makefile.build:686: scripts/selinux/genheaders] Error 2
+make[2]: *** [../scripts/Makefile.build:686: scripts/selinux] Error 2
+  SHIPPED scripts/dtc/dtc-lexer.lex.c
+  CHK     include/generated/timeconst.h
+  SHIPPED scripts/dtc/dtc-parser.tab.h
+/data/data/com.termux/files/usr/bin/sh: 1: bc: not found
+make[2]: *** [.././Kbuild:43: include/generated/timeconst.h] Error 127
+make[2]: *** Waiting for unfinished jobs....
+  SHIPPED scripts/dtc/dtc-parser.tab.c
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+make[1]: *** [/data/data/com.termux/files/home/xiaomi_sm8150_kernel_e404-main/Makefile:1294: prepare0] Error 2
+make[1]: *** Waiting for unfinished jobs....
+  HOSTLD  scripts/dtc/dtc
+make[1]: *** [/data/data/com.termux/files/home/xiaomi_sm8150_kernel_e404-main/Makefile:623: scripts] Error 2
+make: *** [Makefile:153: sub-make] Error 2

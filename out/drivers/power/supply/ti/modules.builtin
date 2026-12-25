@@ -1,0 +1,6 @@
+kernel/drivers/power/supply/ti/bq2597x_charger.ko
+kernel/drivers/power/supply/ti/pd_policy_manager.ko
+kernel/drivers/power/supply/ti/cp_qc30.ko
+kernel/drivers/power/supply/ti/ln8000_charger.ko
+kernel/drivers/power/supply/ti/pd_policy_manager.ko
+kernel/drivers/power/supply/ti/cp_qc30.ko

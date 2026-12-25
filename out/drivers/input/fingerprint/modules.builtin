@@ -1,0 +1,2 @@
+kernel/drivers/input/fingerprint/fpc_vayu/fpc1020_tee.ko
+kernel/drivers/input/fingerprint/goodix_ta_vayu/gf_spi.ko

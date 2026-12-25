@@ -1,0 +1,7 @@
+kernel/drivers/iio/industrialio.ko
+kernel/drivers/iio/adc/qcom-vadc-common.ko
+kernel/drivers/iio/adc/qcom-spmi-adc5.ko
+kernel/drivers/iio/buffer/industrialio-buffer-cb.ko
+kernel/drivers/iio/buffer/industrialio-triggered-buffer.ko
+kernel/drivers/iio/buffer/kfifo_buf.ko
+kernel/drivers/iio/proximity/us_prox.ko

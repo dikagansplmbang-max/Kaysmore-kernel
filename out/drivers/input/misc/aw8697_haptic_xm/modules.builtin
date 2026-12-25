@@ -1,0 +1,2 @@
+kernel/drivers/input/misc/aw8697_haptic_xm/aw8697.ko
+kernel/drivers/input/misc/aw8697_haptic_xm/ringbuffer.ko

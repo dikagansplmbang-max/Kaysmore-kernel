@@ -110,6 +110,7 @@ jobs:
           export LLVM=1
           export LLVM_IAS=1
           make O=out ARCH=arm64 vayu_defconfig
+          ./scripts/config --file out/.config --set-str LOCALVERSION "-Kaysmore" --disable LOCALVERSION_AUTO
           make O=out ARCH=arm64 olddefconfig
           test -s out/.config
           echo "===== Final defconfig summary ====="
@@ -137,6 +138,7 @@ jobs:
             OBJDUMP=llvm-objdump
             STRIP=llvm-strip
             READELF=llvm-readelf
+            LOCALVERSION=-Kaysmore
           )
           set +e
           make -j"$(nproc)" "${BUILD_FLAGS[@]}" Image dtbs 2>&1 | tee build.log
@@ -156,6 +158,8 @@ jobs:
           echo "===== Kernel Image ====="
           file "$IMAGE"
           ls -lh "$IMAGE"
+          echo "===== Kernel Release ====="
+          cat out/include/config/kernel.release || true
           echo "===== Generated Vayu/SM8150 device trees ====="
           find out/arch/arm64/boot/dts -type f \( -name '*vayu*.dtb' -o -name '*vayu*.dtbo' -o -name '*xiaomi*.dtb' -o -name '*xiaomi*.dtbo' \) -print
           ccache -s

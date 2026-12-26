@@ -1,218 +1,28 @@
-name: Kaysmore Kernel - Basic Build
-
+name: kaysmore kernel test build env:
+  
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-
-concurrency:
-  group: kaysmore-basic-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
-    name: Build Vayu ARM64 Kernel
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
-
-    env:
-      ARCH: arm64
-      SUBARCH: arm64
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 2G
-      CCACHE_COMPILERCHECK: "%compiler%"
-      KBUILD_BUILD_USER: Kaysmore
-      KBUILD_BUILD_HOST: GitHub-Actions
-
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 1
-          submodules: recursive
-          lfs: true
-
-           - name: Setup BakaSU
-        shell: bash
+      - name: Setup Toolchain
         run: |
-          set -e
-          rm -rf KernelSU drivers/kernelsu
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s main
-          sed -i 's/CONFIG_LOCALVERSION=".*"/CONFIG_LOCALVERSION="-Kaysmore"/' arch/arm64/configs/vayu_defconfig
-          grep "LOCALVERSION" arch/arm64/configs/vayu_defconfig || true
-      - name: Verify source and selected defconfig
-        shell: bash
+          sudo apt update
+          sudo apt install -y git make python3 bc flex bison libssl-dev libelf-dev zip
+          git clone --depth=1 https://github.com/kdrag0n/proton-clang.git clang
+          git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git gcc64
+          git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9.git gcc32
+      - name: Kaysmore-kernel test Build
         run: |
-          set -euo pipefail
-          test -f Makefile
-          test -f arch/arm64/Makefile
-          test -f arch/arm64/configs/vayu_defconfig
-          test -f scripts/config
-          echo "===== Source revision ====="
-          git rev-parse HEAD
-          git log -1 --oneline
-          echo "===== Kernel version ====="
-          make kernelversion
-          echo "===== Selected config ====="
-          echo "arch/arm64/configs/vayu_defconfig"
+          export ARCH=arm64
+          export SUBARCH=arm64
+          export KBUILD_BUILD_USER=Kaysmore
+          export KBUILD_BUILD_HOST=Kaysmore
+          export PATH=$PWD/clang/bin:$PATH
+          make O=out vayu_defconfig
+          make -j$(nproc) O=out CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi-
+      -
 
-      - name: Install build dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            bc bison build-essential ccache flex git curl \
-            libelf-dev libssl-dev make python3 rsync \
-            device-tree-compiler \
-            gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi \
-            binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi \
-            libncurses-dev lz4 zip wget xz-utils file
-
-      - name: Restore ccache
-        uses: actions/cache@v4
-        with:
-          path: .ccache
-          key: ${{ runner.os }}-kaysmore-basic-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            ${{ runner.os }}-kaysmore-basic-
-
-      - name: Prepare Clang toolchain
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ ! -x "$HOME/clang/bin/clang" ] || [ ! -x "$HOME/clang/bin/ld.lld" ]; then
-            rm -rf "$HOME/clang"
-            git clone --depth=1 --single-branch --branch 15.0 \
-              https://gitlab.com/crdroidandroid/android_prebuilts_clang_host_linux-x86_clang-r547379.git \
-              "$HOME/clang"
-            rm -rf "$HOME/clang/.git"
-          fi
-          echo "$HOME/clang/bin" >> "$GITHUB_PATH"
-          "$HOME/clang/bin/clang" --version
-          "$HOME/clang/bin/ld.lld" --version
-
-      - name: Validate toolchains
-        shell: bash
-        run: |
-          set -euo pipefail
-          aarch64-linux-gnu-gcc --version
-          arm-linux-gnueabi-gcc --version
-          ccache --version
-          "$HOME/clang/bin/clang" --version
-
-      - name: Configure Vayu kernel
-        shell: bash
-        run: |
-          set -euo pipefail
-          export PATH="$HOME/clang/bin:$PATH"
-          export CC=clang
-          export CROSS_COMPILE=aarch64-linux-gnu-
-          export CROSS_COMPILE_ARM32=arm-linux-gnueabi-
-          export CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
-          export LLVM=1
-          export LLVM_IAS=1
-
-          make O=out ARCH=arm64 vayu_defconfig
-          make O=out ARCH=arm64 olddefconfig
-
-          test -s out/.config
-          echo "===== Final defconfig summary ====="
-          grep -E '^(CONFIG_(ARM64|MACH_XIAOMI|MACH_XIAOMI_VAYU|QCOM|BUILD_ARM64_DT_OVERLAY))=' out/.config || true
-
-      - name: Build kernel Image and device trees
-        shell: bash
-        run: |
-          set -uo pipefail
-          export PATH="$HOME/clang/bin:$PATH"
-
-          BUILD_FLAGS=(
-            ARCH=arm64
-            SUBARCH=arm64
-            O=out
-            CC="ccache clang"
-            CROSS_COMPILE=aarch64-linux-gnu-
-            CROSS_COMPILE_ARM32=arm-linux-gnueabi-
-            CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
-            LLVM=1
-            LLVM_IAS=1
-            LD=ld.lld
-            AR=llvm-ar
-            NM=llvm-nm
-            OBJCOPY=llvm-objcopy
-            OBJDUMP=llvm-objdump
-            STRIP=llvm-strip
-            READELF=llvm-readelf
-          )
-
-          set +e
-          make -j"$(nproc)" "${BUILD_FLAGS[@]}" Image dtbs 2>&1 | tee build.log
-          BUILD_STATUS=${PIPESTATUS[0]}
-          set -e
-
-          ccache -s || true
-
-          if [ "$BUILD_STATUS" -ne 0 ]; then
-            echo "===== First build errors ====="
-            grep -n -m 40 -E 'error:|undefined (symbol|reference)|ld.lld: error|Error [0-9]+$' build.log || true
-            exit "$BUILD_STATUS"
-          fi
-
-          IMAGE="out/arch/arm64/boot/Image"
-          if [ ! -s "$IMAGE" ]; then
-            echo "::error::Kernel Image was not generated."
-            exit 1
-          fi
-
-          echo "===== Kernel Image ====="
-          file "$IMAGE"
-          ls -lh "$IMAGE"
-
-          echo "===== Generated Vayu/SM8150 device trees ====="
-          find out/arch/arm64/boot/dts -type f \( -name '*vayu*.dtb' -o -name '*vayu*.dtbo' -o -name '*xiaomi*.dtb' -o -name '*xiaomi*.dtbo' \) -print
-
-          ccache -s
-
-      - name: Collect build artifacts
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts
-          git clone --depth=1 https://github.com/osm0sis/AnyKernel3.git AnyKernel3
-          rm -rf AnyKernel3/.git
-          cp out/arch/arm64/boot/Image AnyKernel3/Image
-          cp out/arch/arm64/boot/dts/qcom/*.dtb AnyKernel3/ 2>/dev/null || true
-          cd AnyKernel3
-          sed -i 's/do.devicecheck=1/do.devicecheck=0/' anykernel.sh
-          sed -i 's/device.name1=.*/device.name1=vayu/' anykernel.sh
-          zip -r9 ../Kaysmore-Vayu-Balance.zip . -x .git\*
-          cd ..
-          cp Kaysmore-Vayu-Balance.zip artifacts/
-          [ ! -f build.log ] || cp build.log artifacts/
-          [ ! -f out/.config ] || cp out/.config artifacts/kernel.config
-          [ ! -f out/include/config/kernel.release ] || cp out/include/config/kernel.release artifacts/kernel-release.txt
-          [ ! -s out/arch/arm64/boot/Image ] || cp out/arch/arm64/boot/Image artifacts/
-
-          if [ -d out/arch/arm64/boot/dts ]; then
-            find out/arch/arm64/boot/dts -type f \
-              \( -name '*vayu*.dtb' -o -name '*vayu*.dtbo' -o -name '*xiaomi*.dtb' -o -name '*xiaomi*.dtbo' \) \
-              -exec cp --parents '{}' artifacts/ \;
-          fi
-
-          ccache -s > artifacts/ccache-stats.txt 2>&1 || true
-          find artifacts -type f -printf '%p %s bytes\n'
-
-      - name: Upload build artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Kaysmore-Vayu-Basic-Build
-          path: artifacts/
-          if-no-files-found: warn
-          retention-days: 7
